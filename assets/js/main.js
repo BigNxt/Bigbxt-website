@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var CFG = window.BIGNXT_CONFIG || {};
+  var ROOT = ((document.currentScript && document.currentScript.src) || "").replace(/assets\/js\/main\.js.*$/, "");
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var safe = function (fn) { try { return fn(); } catch (e) { return null; } };
@@ -52,7 +53,7 @@
       if (l) p.set("level", l);
       if (f) p.set("field", f);
       var q = p.toString();
-      window.location.href = "/programmes/" + (q ? "?" + q : "");
+      window.location.href = ROOT + "programmes/index.html" + (q ? "?" + q : "");
     });
   }
 
